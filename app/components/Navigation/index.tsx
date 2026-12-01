@@ -125,40 +125,6 @@ const Navigation = ({ isHamburgerActive, handleHideHamburger }: Props) => {
                 </AnimatedTextHover>
               </Link>
             </li>
-            <li className="nav__list-item">
-              <Link
-                href={ROUTES.WORK}
-                className="link"
-                onClick={_onHideHamburger}
-                prefetch={true}
-              >
-                <div className="arrow">
-                  <FiArrowUpRight />
-                </div>
-                <AnimatedTextHover>
-                  <div className="link__text">
-                    Works <span className="link__text-position">(03)</span>
-                  </div>
-                </AnimatedTextHover>
-              </Link>
-            </li>
-            <li className="nav__list-item">
-              <Link
-                href={ROUTES.BLOG}
-                className="link"
-                onClick={_onHideHamburger}
-                prefetch={true}
-              >
-                <div className="arrow">
-                  <FiArrowUpRight />
-                </div>
-                <AnimatedTextHover>
-                  <div className="link__text">
-                    Blog <span className="link__text-position">(04)</span>
-                  </div>
-                </AnimatedTextHover>
-              </Link>
-            </li>
           </ul>
         </div>
       </nav>

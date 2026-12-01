@@ -10,7 +10,16 @@ import AnimatedTextHover from "./components/AnimatedTextHover";
 import AnimatedThumbnail from "./components/AnimatedThumbnail/AnimatedThumbnail";
 import Button from "./components/Button/Button";
 import HideTextWrapper from "./components/HideTextWrapper/HideTextWrapper";
-import { ROUTES } from "./constants/links";
+import {
+  DQH_CASE_PATH,
+  FINANCE_CASE_PATH,
+  PICARE_APP_URL,
+  PICARE_CASE_PATH,
+  ROUTES,
+  RUMAE_CASE_PATH,
+  VINTAGE_CASE_PATH,
+  ZINGO_CASE_PATH,
+} from "./constants/links";
 import { BREAKPOINTS } from "./constants/media";
 
 export default function Home() {
@@ -46,7 +55,6 @@ export default function Home() {
       ) as HTMLElement;
       const worksTitle = worksSection.querySelector(".scwork__title");
       const worksTitleSplit = SplitText.create(worksTitle);
-      const worksBtn = worksSection.querySelector(".scwork__btnviewall");
       const workListItems = gsap.utils.toArray(
         ".scwork__list-item",
       ) as HTMLElement[];
@@ -64,20 +72,6 @@ export default function Home() {
       const clientListItems = gsap.utils.toArray(
         ".scclient__list-item",
       ) as HTMLElement[];
-      // --------------------------------
-      // BLOG
-      // --------------------------------
-      const blogSection = homeRef.current.querySelector(
-        "#scblog",
-      ) as HTMLElement | null;
-      const blogTitle =
-        blogSection?.querySelector(".scblog__title .titlegroup__title") ?? null;
-      const blogTitleSplit = blogTitle ? SplitText.create(blogTitle) : null;
-      const blogBtn = blogSection?.querySelector(".scblog__btn") ?? null;
-      const blogListItems = blogSection
-        ? (gsap.utils.toArray(".scblog__list-card") as HTMLElement[])
-        : [];
-
       const tl = gsap.timeline({ paused: true });
       const aboutTl = gsap.timeline({
         scrollTrigger: {
@@ -86,15 +80,6 @@ export default function Home() {
           end: "bottom bottom",
         },
       });
-      const blogTl = blogSection
-        ? gsap.timeline({
-            scrollTrigger: {
-              trigger: blogSection,
-              start: "top +=90%",
-              end: "bottom bottom",
-            },
-          })
-        : null;
       const workTl = gsap.timeline({
         scrollTrigger: {
           trigger: worksSection,
@@ -430,16 +415,6 @@ export default function Home() {
           duration: 0.9,
         });
       });
-      gsap.to(worksBtn, {
-        scrollTrigger: {
-          trigger: worksBtn,
-          start: "top bottom",
-          end: "bottom bottom",
-        },
-        opacity: 1,
-        y: 0,
-        duration: 0.3,
-      });
 
       gsap.set(clientListItems, {
         opacity: 0,
@@ -473,51 +448,6 @@ export default function Home() {
         },
         "<",
       );
-
-      if (blogSection && blogTl && blogTitleSplit) {
-        gsap.to([blogBtn, blogListItems], {
-          opacity: 0,
-          y: 40,
-          duration: 0,
-        });
-        blogTl.to(blogTitle, {
-          opacity: 1,
-          y: 0,
-          duration: 0.3,
-        });
-        blogTl.to(
-          blogTitleSplit.lines,
-          {
-            scrambleText: {
-              text: "{original}",
-              chars: "//ai",
-            },
-            opacity: 1,
-            y: 0,
-            duration: 0.9,
-          },
-          "<-50%",
-        );
-        blogTl.to(
-          blogBtn,
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.6,
-          },
-          "<",
-        );
-        blogTl.to(
-          blogListItems,
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.9,
-            stagger: 0.3,
-          },
-          "<",
-        );
-      }
     },
     {
       scope: homeRef,
@@ -532,7 +462,7 @@ export default function Home() {
             <h1 className="schero__title-text --gray">
               <strong> Tommy Nguyen </strong>
               <br />
-              <span className="schero__title-gray">Front End Developer</span>
+              <span className="schero__title-gray">Fullstack Developer</span>
             </h1>
           </div>
 
@@ -541,10 +471,10 @@ export default function Home() {
 
             <div className="schero__desc-text">
               <p className="para">
-                Tommy Nguyen — Front End Developer based in Ho Chi Minh City,
-                Vietnam. Currently at Pitek building web applications with
-                Next.js, TypeScript, Tailwind CSS, and Firebase. Former Equity
-                Analyst at FPTS. Studying Information Technology at UIT.
+                Tommy Nguyen — Fullstack Developer based in Ho Chi Minh City,
+                Vietnam. Software engineer with a front-end focus. Currently at
+                Pitek on the PiCare building-management platform. Shipped Zingo,
+                a solo AI English-learning app, to the App Store.
               </p>
             </div>
           </div>
@@ -579,9 +509,7 @@ export default function Home() {
               </div>
             </Link>
             <Button
-              href={
-                "https://drive.google.com/file/d/1fo3-LRv_8G9WCmSmMhSR3tPpGKTsc681/view?usp=sharing"
-              }
+              href="/images/NguyenAnhNhat-SoftwareDeveloper.pdf"
               target="_blank"
               variant="talk"
               className="btn btn-talk --lg --rounded schero__cta-button"
@@ -601,8 +529,9 @@ export default function Home() {
             <AnimatedThumbnail
               src="/images/thumbnail.jpg"
               alt="My thumbnail"
-              width={500}
-              height={300}
+              width={3456}
+              height={5184}
+              sizes="(max-width: 768px) 100vw, 420px"
               className="scabout__thumbnail"
             />
 
@@ -615,10 +544,10 @@ export default function Home() {
                 </HideTextWrapper>
                 <HideTextWrapper>
                   <p className="scabout__content-desc para">
-                    React.js · TypeScript · Next.js · Node.js · Python ·
-                    Firebase · Flutter. Background in equity analysis and
-                    financial research. Currently pursuing a second degree in
-                    Information Technology at UIT and a hobbyst in C++.
+                    Next.js · TypeScript · Node.js · Flutter · Firebase ·
+                    Python. Background in equity research. Second degree in
+                    Information Technology at UIT. TOEIC 880. Coder School
+                    (2021) and a data analysis certificate.
                   </p>
                 </HideTextWrapper>
               </div>
@@ -651,15 +580,12 @@ export default function Home() {
             <ul className="scwork__list">
               <li className="scwork__list-item cardwork">
                 <Link
-                  href={`#`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                  }}
+                  href={ZINGO_CASE_PATH}
                   className="cardwork__thumbnail"
                 >
                   <AnimatedThumbnail
-                    src="/images/picare-project.gif"
-                    alt="Picare CMS"
+                    src="/images/zingo-project.png"
+                    alt="Zingo"
                     width={1024}
                     height={976}
                   />
@@ -669,26 +595,53 @@ export default function Home() {
                     <div className="cardwork__content-desc">
                       <AnimatedTextHover>
                         <Link
-                          href={`#`}
-                          onClick={(e) => {
-                            e.preventDefault();
-                          }}
+                          href={ZINGO_CASE_PATH}
                           className="title"
                         >
-                          PiCare Web Admin Panel (Current Work)
+                          Zingo
                         </Link>
                       </AnimatedTextHover>
                       <p className="desc">
-                        My work at Pitek (Not Public) - Next.js, TypeScript,
-                        Tailwind CSS
+                        Solo AI English app — Flutter, Node.js, Fastify, Python
                       </p>
                     </div>
 
                     <Button
-                      href={`#`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                      }}
+                      href={ZINGO_CASE_PATH}
+                      variant="link"
+                      size="lg"
+                      className="cardwork__content-btn"
+                      icon={FiArrowUpRight}
+                      isRounded={false}
+                    />
+                  </div>
+                </HideTextWrapper>
+              </li>
+              <li className="scwork__list-item cardwork">
+                <Link href={PICARE_CASE_PATH} className="cardwork__thumbnail">
+                  <AnimatedThumbnail
+                    src="/images/picare-project.gif"
+                    alt="PiCare"
+                    width={1024}
+                    height={976}
+                  />
+                </Link>
+                <HideTextWrapper>
+                  <div className="cardwork__content">
+                    <div className="cardwork__content-desc">
+                      <AnimatedTextHover>
+                        <Link href={PICARE_CASE_PATH} className="title">
+                          PiCare
+                        </Link>
+                      </AnimatedTextHover>
+                      <p className="desc">
+                        Resident app and building-management web at Pitek —
+                        Next.js, TypeScript, Tailwind CSS, Firebase
+                      </p>
+                    </div>
+
+                    <Button
+                      href={PICARE_CASE_PATH}
                       variant="link"
                       size="lg"
                       className="cardwork__content-btn"
@@ -700,15 +653,15 @@ export default function Home() {
               </li>
               <li className="scwork__list-item cardwork">
                 <Link
-                  href={`https://dqharchitects.vn/vi/home`}
-                  target="_blank"
+                  href={DQH_CASE_PATH}
                   className="cardwork__thumbnail"
                 >
                   <AnimatedThumbnail
                     src="/images/project-1.png"
                     alt="DQH Architecture"
-                    width={1024}
-                    height={976}
+                    width={3384}
+                    height={2040}
+                    sizes="100vw"
                   />
                 </Link>
                 <HideTextWrapper>
@@ -716,8 +669,7 @@ export default function Home() {
                     <div className="cardwork__content-desc">
                       <AnimatedTextHover>
                         <Link
-                          href={`https://dqharchitects.vn/vi/home`}
-                          target="_blank"
+                          href={DQH_CASE_PATH}
                           className="title"
                         >
                           DQH Architecture (Project)
@@ -730,8 +682,7 @@ export default function Home() {
                     </div>
 
                     <Button
-                      href={`https://dqharchitects.vn/vi/home`}
-                      target="_blank"
+                      href={DQH_CASE_PATH}
                       variant="link"
                       size="lg"
                       className="cardwork__content-btn"
@@ -743,8 +694,7 @@ export default function Home() {
               </li>
               <li className="scwork__list-item cardwork">
                 <Link
-                  href={`https://vintage-car-gules.vercel.app/`}
-                  target="_blank"
+                  href={VINTAGE_CASE_PATH}
                   className="cardwork__thumbnail"
                 >
                   <AnimatedThumbnail
@@ -760,8 +710,7 @@ export default function Home() {
                     <div className="cardwork__content-desc">
                       <AnimatedTextHover>
                         <Link
-                          href={`https://vintage-car-gules.vercel.app/`}
-                          target="_blank"
+                          href={VINTAGE_CASE_PATH}
                           className="title"
                         >
                           Vintage Car (Concept)
@@ -773,8 +722,7 @@ export default function Home() {
                     </div>
 
                     <Button
-                      href={`https://vintage-car-gules.vercel.app/`}
-                      target="_blank"
+                      href={VINTAGE_CASE_PATH}
                       variant="link"
                       size="lg"
                       className="cardwork__content-btn"
@@ -786,8 +734,7 @@ export default function Home() {
               </li>
               <li className="scwork__list-item cardwork">
                 <Link
-                  href={`https://architecture-ver1.vercel.app/`}
-                  target="_blank"
+                  href={RUMAE_CASE_PATH}
                   className="cardwork__thumbnail"
                 >
                   <AnimatedThumbnail
@@ -802,8 +749,7 @@ export default function Home() {
                     <div className="cardwork__content-desc">
                       <AnimatedTextHover>
                         <Link
-                          href={`https://architecture-ver1.vercel.app/`}
-                          target="_blank"
+                          href={RUMAE_CASE_PATH}
                           className="title"
                         >
                           RUMAÉ (Concept)
@@ -815,8 +761,7 @@ export default function Home() {
                     </div>
 
                     <Button
-                      href={`https://architecture-ver1.vercel.app/`}
-                      target="_blank"
+                      href={RUMAE_CASE_PATH}
                       variant="link"
                       size="lg"
                       className="cardwork__content-btn"
@@ -828,15 +773,14 @@ export default function Home() {
               </li>
               <li className="scwork__list-item cardwork">
                 <Link
-                  href={`https://finance-flow-rho.vercel.app/`}
-                  target="_blank"
+                  href={FINANCE_CASE_PATH}
                   className="cardwork__thumbnail"
                 >
                   <AnimatedThumbnail
                     src="/images/project-4.jpg"
-                    alt="project 4"
-                    width={400}
-                    height={300}
+                    alt="Finance Flow"
+                    width={1024}
+                    height={976}
                   />
                 </Link>
 
@@ -845,8 +789,7 @@ export default function Home() {
                     <div className="cardwork__content-desc">
                       <AnimatedTextHover>
                         <Link
-                          href={`https://finance-flow-rho.vercel.app/`}
-                          target="_blank"
+                          href={FINANCE_CASE_PATH}
                           className="title"
                         >
                           Finance Flow (Concept)
@@ -858,8 +801,7 @@ export default function Home() {
                     </div>
 
                     <Button
-                      href={`https://finance-flow-rho.vercel.app/`}
-                      target="_blank"
+                      href={FINANCE_CASE_PATH}
                       variant="link"
                       size="lg"
                       className="cardwork__content-btn"
@@ -870,19 +812,6 @@ export default function Home() {
                 </HideTextWrapper>
               </li>
             </ul>
-
-            <HideTextWrapper>
-              <Button
-                href={ROUTES.WORK}
-                variant="link"
-                className="scwork__btnviewall"
-                icon={FiArrowRight}
-                black={true}
-                isRounded={false}
-              >
-                View All Works
-              </Button>
-            </HideTextWrapper>
           </div>
         </div>
       </section>
@@ -912,9 +841,15 @@ export default function Home() {
 
                 <div className="content">
                   <span className="content__title --block">
-                    <span className="font-bold">Front End Developer</span>
+                    <span className="font-bold">Front-End Developer</span>
                     <br />
-                    Tech Stack: Next.js, TypeScript, Tailwind CSS, Firebase
+                    Building-management platform for residents and operations.
+                    Shipped{" "}
+                    <Link href={PICARE_APP_URL} target="_blank">
+                      PiCare.
+                    </Link>
+                    <br />
+                    Next.js, TypeScript, Tailwind CSS, Firebase
                   </span>
                   <span className="content__year --block">
                     05/2025 - Present
@@ -934,9 +869,11 @@ export default function Home() {
 
                 <div className="content">
                   <span className="content__title --block">
-                    <span className="font-bold">Front End Developer</span>
+                    <span className="font-bold">Front-End Developer</span>
                     <br />
-                    Tech Stack: React Native, React.js, TypeScript
+                    HR management web and mobile applications
+                    <br />
+                    React.js, React Native, TypeScript
                   </span>
                   <span className="content__year --block">
                     10/2024 - 05/2025
@@ -960,9 +897,9 @@ export default function Home() {
 
                 <div className="content">
                   <span className="content__title --block">
-                    <span className="font-bold">Equity Analyst</span>
+                    <span className="font-bold">Equity Research Analyst</span>
                     <br />
-                    Working on: Analysis and Research Report
+                    Financial analysis of Vietnamese listed companies
                   </span>
 
                   <span className="content__year --block">
@@ -1040,81 +977,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* <section className="scblog --ptb" id="scblog">
-        <div className="container">
-          <div className="scblog-wrapper">
-            <div className="titlegroup scblog__title">
-              <HideTextWrapper>
-                <h5 className="titlegroup__title">My Blogs</h5>
-              </HideTextWrapper>
-
-              <Button
-                href={ROUTES.BLOG}
-                variant="link"
-                className="btn --btn-link titlegroup__btn scblog__btn"
-                icon={FiArrowRight}
-                isRounded={false}
-              >
-                View All Blogs
-              </Button>
-            </div>
-
-            <ul className="scblog__list">
-              <li className="scblog__list-card card --horizontal">
-                <Link href={"#"} className="card__thumbnail">
-                  <Image
-                    src="/images/blog-1.jpg"
-                    alt="blog thumbnail 1"
-                    width={300}
-                    height={200}
-                  />
-                </Link>
-                <div className="card__content">
-                  <AnimatedTextHover>
-                    <Link href={"#"} className="card__content-title">
-                      Comming soon...
-                    </Link>
-                  </AnimatedTextHover>
-                  <span className="card__content-time --block">
-                    Comming soon...
-                  </span>
-                </div>
-              </li>
-              <li className="scblog__list-card card --horizontal">
-                <Link href={ROUTES.BLOG} className="card__thumbnail">
-                  <Image
-                    src="/images/blog-1.jpg"
-                    alt="blog thumbnail 1"
-                    width={300}
-                    height={200}
-                  />
-                </Link>
-                <div className="card__content">
-                  <AnimatedTextHover>
-                    <Link href={ROUTES.BLOG} className="card__content-title">
-                      Comming soon...
-                    </Link>
-                  </AnimatedTextHover>
-                  <span className="card__content-time --block">
-                    Comming soon...
-                  </span>
-                </div>
-              </li>
-            </ul>
-
-            <Button
-              href={ROUTES.BLOG}
-              variant="link"
-              className="btn --btn-link scblog__btnviewall --mobile"
-              icon={FiArrowRight}
-              isRounded={false}
-            >
-              View All Blogs
-            </Button>
-          </div>
-        </div>
-      </section> */}
     </main>
   );
 }

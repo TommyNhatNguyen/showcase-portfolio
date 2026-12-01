@@ -16,7 +16,7 @@ const LoadingPage = ({}: Props) => {
     });
     gsap.ticker.lagSmoothing(false);
     if (!loaderRef.current) return;
-    const DURATION = 6;
+    const DURATION = 2.6;
     const EASE = CustomEase.create(
       "custom",
       "M0,0 C0.127,0.008 0.174,0.003 0.205,0.057 0.295,0.217 0.233,0.366 0.334,0.448 0.407,0.507 0.841,0.435 0.877,0.592 0.908,0.729 0.899,1 1,1 ",
@@ -39,34 +39,34 @@ const LoadingPage = ({}: Props) => {
       gsap.from(loadingIndicator.children, {
         y: -60,
         opacity: 0,
-        duration: 0.6,
+        duration: 0.35,
         ease: "back(2)",
       });
       const loadingText = loadingIndicator.querySelector(
         ".loading-indicator__text",
       ) as HTMLElement;
       gsap.to(loadingText, {
-        scrambleText: { text: "Front End Developer", chars: "//ai" },
-        duration: 0.8,
-        delay: 1.5,
+        scrambleText: { text: "Fullstack Developer", chars: "//ai" },
+        duration: 0.4,
+        delay: 0.45,
         ease: "none",
       });
       gsap.to(loadingText, {
         scrambleText: {
-          text: "Next.js  /  TypeScript  /  Node.js  /  C++ Hobbyist",
+          text: "Next.js  /  TypeScript  /  Flutter  /  Node.js",
           chars: "//ai",
         },
-        duration: 0.8,
-        delay: 3.0,
+        duration: 0.4,
+        delay: 0.95,
         ease: "none",
       });
       gsap.to(loadingText, {
         scrambleText: {
-          text: "Crafting fast, user-friendly web experiences",
+          text: "Crafting fast, user-friendly products",
           chars: "//ai",
         },
-        duration: 0.8,
-        delay: 4.5,
+        duration: 0.4,
+        delay: 1.45,
         ease: "none",
       });
       gsap.from(loadingCounter, {
@@ -84,19 +84,19 @@ const LoadingPage = ({}: Props) => {
               gsap.to(loadingIndicator.children, {
                 y: -100,
                 opacity: 0,
-                duration: 0.3,
+                duration: 0.2,
               });
               gsap.to(loadingContainer, {
                 height: 0,
-                duration: 0.5,
+                duration: 0.35,
                 ease: "power2.inOut",
                 padding: 0,
               });
               gsap.to(loadingBackground, {
                 height: 0,
-                duration: 0.5,
+                duration: 0.35,
                 ease: "power2.inOut",
-                delay: 0.2,
+                delay: 0.1,
               });
               document.body.classList.remove("--loading");
             }
@@ -120,7 +120,7 @@ const LoadingPage = ({}: Props) => {
       gsap.from(loadingIndicator.children, {
         y: -60,
         opacity: 0,
-        duration: 0.6,
+        duration: 0.35,
         ease: "back(2)",
       });
       gsap.from(loadingCounter, {
@@ -138,19 +138,19 @@ const LoadingPage = ({}: Props) => {
               gsap.to(loadingIndicator.children, {
                 y: -100,
                 opacity: 0,
-                duration: 0.3,
+                duration: 0.2,
               });
               gsap.to(loadingContainerMobile, {
                 height: 0,
-                duration: 0.5,
+                duration: 0.35,
                 ease: "power2.inOut",
                 padding: 0,
               });
               gsap.to(loadingBackground, {
                 height: 0,
-                duration: 0.5,
+                duration: 0.35,
                 ease: "power2.inOut",
-                delay: 0.2,
+                delay: 0.1,
               });
               document.body.classList.remove("--loading");
             }

@@ -1,8 +1,6 @@
 export const ROUTES = {
   HOME: "/",
   ABOUT: "/about",
-  WORK: "/work",
-  BLOG: "/blog",
 } as const;
 
 export const SOCIAL_LINKS = {
@@ -19,101 +17,36 @@ export const CONTACT_LINKS = {
   EMAIL: "mailto:nguyenanhnhat123456@gmail.com",
 } as const;
 
-export const WORK_ITEMS = [
-  {
-    href: null,
-    image: "/images/picare-project.gif",
-    title: "Picare CMS",
-    desc: (
-      <p>
-        A comprehensive web admin panel for managing apartment and building
-        services, including resident management, project oversight, and service
-        coordination. Built with <span className="font-bold">NextJs</span> and{" "}
-        <span className="font-bold">TypeScript</span>.
-      </p>
-    ),
-  },
-  {
-    href: "https://dqharchitects.vn/vi/home",
-    image: "/images/project-3.jpg",
-    title: "DQH Architecture",
-    desc: (
-      <p>
-        Architecture Website using <span className="font-bold">NextJs</span>{" "}
-        intergrated with <span className="font-bold">Strapi CMS</span> to manage
-        content. Designed in Swiss-inspired style with a focus on simplicity and
-        functionality
-      </p>
-    ),
-  },
-  {
-    href: "https://quang-portfolio-two.vercel.app/work",
-    image: "/images/project-7.png",
-    title: "Quang's Portfolio",
-    desc: (
-      <p>
-        A portfolio website for Quang Nguyen, a software engineer. Built with{" "}
-        <span className="font-bold">NextJs</span>,{" "}
-        <span className="font-bold">TypeScript</span>, and{" "}
-        <span className="font-bold">Tailwind CSS</span>.
-      </p>
-    ),
-  },
-  {
-    href: "https://architecture-ver1.vercel.app/",
-    image: "/images/project-2.jpg",
-    title: "RUMAÉ (Concept)",
-    desc: (
-      <p>
-        Architecture Concept Website using{" "}
-        <span className="font-bold">NextJS & GSAP</span> for smooth animation
-        and modern design
-      </p>
-    ),
-  },
-  {
-    href: "https://architecture-ver2.vercel.app/",
-    image: "/images/project-5.jpg",
-    title: "AGRESSOV (Concept)",
-    desc: (
-      <p>
-        Architecture Concept Website using{" "}
-        <span className="font-bold">NextJS & GSAP</span> for smooth animation
-        and grid design with dark theme
-      </p>
-    ),
-  },
-  {
-    href: "https://vintage-car-gules.vercel.app/",
-    image: "/images/project-6.jpg",
-    title: "Vintage Car (Concept)",
-    desc: (
-      <p>
-        Vintage Car Landing Page Concept using{" "}
-        <span className="font-bold">NextJS & GSAP</span> for smooth horizontal
-        scroll
-      </p>
-    ),
-  },
-  {
-    href: "https://finance-flow-rho.vercel.app/",
-    image: "/images/project-4.jpg",
-    title: "Finance Flow (Concept)",
-    desc: (
-      <p>
-        Digital Asset Landing Page Concept with minimal animation and layout
-      </p>
-    ),
-  },
-  {
-    href: "https://github.com/TommyNhatNguyen/Advertisement-Conversion-Rate-Analysis",
-    image: "/images/analysis-project.gif",
-    title: "Advertisement Conversion Rate Analysis (Project)",
-    desc: (
-      <p>
-        Analyze the best way to put advertising banners online to increase
-        conversion rate.
-      </p>
-    ),
-  },
-] as const;
+export const PICARE_APP_URL =
+  "https://apps.apple.com/vn/app/picare/id6754420505";
+
+export const PICARE_CASE_PATH = "/work/picare";
+
+export const ZINGO_APP_URL =
+  "https://apps.apple.com/vn/app/zingo/id6794195166";
+
+export const ZINGO_SITE_URL = "https://zingo-english.vercel.app";
+
+export const ZINGO_CASE_PATH = "/work/zingo";
+
+export const DQH_URL = "https://dqharchitects.vn/vi/home";
+export const DQH_CASE_PATH = "/work/dqh";
+
+export const QUANG_URL = "https://quang-portfolio-two.vercel.app/work";
+export const QUANG_CASE_PATH = "/work/quang";
+
+export const RUMAE_URL = "https://architecture-ver1.vercel.app/";
+export const RUMAE_CASE_PATH = "/work/rumae";
+
+export const AGRESSOV_URL = "https://architecture-ver2.vercel.app/";
+export const AGRESSOV_CASE_PATH = "/work/agressov";
+
+export const VINTAGE_URL = "https://vintage-car-gules.vercel.app/";
+export const VINTAGE_CASE_PATH = "/work/vintage-car";
+
+export const FINANCE_URL = "https://finance-flow-rho.vercel.app/";
+export const FINANCE_CASE_PATH = "/work/finance-flow";
+
+export const ANALYSIS_URL =
+  "https://github.com/TommyNhatNguyen/Advertisement-Conversion-Rate-Analysis";
+export const ANALYSIS_CASE_PATH = "/work/ad-analysis";

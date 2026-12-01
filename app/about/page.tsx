@@ -7,7 +7,7 @@ import { useRef } from "react";
 import { FiArrowRight } from "react-icons/fi";
 import AnimatedThumbnail from "../components/AnimatedThumbnail/AnimatedThumbnail";
 import Button from "../components/Button/Button";
-import { ROUTES, SOCIAL_LINKS } from "../constants/links";
+import { PICARE_APP_URL, ROUTES, SOCIAL_LINKS } from "../constants/links";
 import { BREAKPOINTS } from "../constants/media";
 
 export default function About() {
@@ -441,7 +441,7 @@ export default function About() {
           <div className="schero__title">
             <h1 className="schero__title-text --gray">
               <strong>
-                <span className="--gray">About me,</span> a Front End Developer
+                <span className="--gray">About me,</span> a Fullstack Developer
                 based in Vietnam
               </strong>
             </h1>
@@ -449,9 +449,10 @@ export default function About() {
           {/* Description */}
           <div className="schero__desc">
             <p className="para">
-              Tommy Nguyen. Front End Developer based in Ho Chi Minh City,
-              Vietnam. Experienced with React.js, TypeScript, Next.js, Node.js.
-              Transitioned from financial analysis into software development.
+              Tommy Nguyen. Fullstack developer based in Ho Chi Minh City. I
+              position myself as a software engineer with a front-end focus,
+              driven by persistence and continuous learning. I stay committed
+              to solving problems and improving the products people use.
             </p>
           </div>
           {/* Content */}
@@ -462,8 +463,9 @@ export default function About() {
                 src="/images/thumbnail.jpg"
                 alt="about hero"
                 className="schero__content-thumbnail-img"
-                width={500}
-                height={300}
+                width={3456}
+                height={5184}
+                sizes="100vw"
               />
             </div>
             {/* Info */}
@@ -471,23 +473,31 @@ export default function About() {
               {/* Headline */}
               <h4 className="headline">
                 <strong>
-                  Front End Developer with a background in financial analysis
-                  and a focus on clean, maintainable code
+                  Software engineer with a front-end focus, and a background in
+                  equity research
                 </strong>
               </h4>
               {/* Description */}
               <div className="desc">
                 <p className="desc__para">
-                  Currently at Pitek (Next.js, TypeScript, Tailwind CSS,
-                  Firebase). Previously at Tanca (React.js, React Native,
-                  TypeScript). Prior to software, worked as an Equity Analyst at
-                  FPTS for three years covering research and investment reports.
+                  Currently at Pitek, building the web platform for building
+                  management: resident services, operations workflows, and the
+                  shipped PiCare app. Stack is Next.js, TypeScript, Tailwind
+                  CSS, and Firebase.
+                  I review peer code for separation of concerns and reusable
+                  components. Previously at Tanca, I built HR features for web
+                  and mobile with React.js, React Native, and TypeScript. Before
+                  software, I was an Equity Research Analyst at FPTS, covering
+                  Vietnamese listed companies.
                 </p>
                 <p className="desc__para">
                   Pursuing a second degree in Information Technology at the
-                  University of Information Technology (UIT). Holds a Bachelor
-                  of Business Administration from the University of Economics
-                  HCMC.
+                  University of Information Technology (UIT). Bachelor of
+                  Business Administration from the University of Economics HCMC,
+                  plus a Data Science and Machine Learning certificate. Coder
+                  School (2021) and a data analysis certificate. English: TOEIC
+                  880. Also shipped Zingo solo, an AI English-learning app with
+                  Flutter, Node.js, Fastify, and self-hosted Qwen.
                 </p>
               </div>
             </div>
@@ -504,27 +514,36 @@ export default function About() {
               <li className="scexperience__list-item">
                 <p className="year">05/2025 – Present</p>
                 <div className="content">
-                  <h4 className="content__title">Front End Developer</h4>
+                  <h4 className="content__title">Front-End Developer</h4>
                   <p className="content__desc">
-                    at Pitek · Next.js, TypeScript, Tailwind CSS, Firebase
+                    at Pitek · building-management web platform · Next.js,
+                    TypeScript, Tailwind CSS, Firebase
                   </p>
+                  <Link
+                    href={PICARE_APP_URL}
+                    target="_blank"
+                    className="content__app"
+                  >
+                    PiCare on the App Store
+                  </Link>
                 </div>
               </li>
               <li className="scexperience__list-item">
                 <p className="year">10/2024 – 05/2025</p>
                 <div className="content">
-                  <h4 className="content__title">Front End Developer</h4>
+                  <h4 className="content__title">Front-End Developer</h4>
                   <p className="content__desc">
-                    at Tanca · React.js, React Native, TypeScript
+                    at Tanca · HR management web and mobile · React.js, React
+                    Native, TypeScript
                   </p>
                 </div>
               </li>
               <li className="scexperience__list-item">
                 <p className="year">08/2021 – 03/2024</p>
                 <div className="content">
-                  <h4 className="content__title">Equity Analyst</h4>
+                  <h4 className="content__title">Equity Research Analyst</h4>
                   <p className="content__desc">
-                    at FPTS · research, analysis & investment reports
+                    at FPTS · financial analysis of Vietnamese listed companies
                   </p>
                 </div>
               </li>
@@ -542,16 +561,6 @@ export default function About() {
               <li className="sccta__links-item">
                 <Link href={ROUTES.HOME} className="link">
                   Home
-                </Link>
-              </li>
-              <li className="sccta__links-item">
-                <Link href={ROUTES.WORK} className="link">
-                  Work
-                </Link>
-              </li>
-              <li className="sccta__links-item">
-                <Link href={ROUTES.BLOG} className="link">
-                  Blogs
                 </Link>
               </li>
               <li className="sccta__links-item">

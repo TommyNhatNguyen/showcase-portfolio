@@ -140,12 +140,10 @@
         &:nth-of-type(5) {
           grid-column: 7 / 13;
         }
+        &:nth-of-type(6) {
+          grid-column: 1 / 7;
+        }
       }
-    }
-    &__btnviewall {
-      margin-top: 54px;
-      margin-left: auto;
-      margin-right: auto;
     }
   }
   // CLIENTS
@@ -154,18 +152,15 @@
     }
     &__list {
       margin-top: 56px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: var(--gap);
-      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      row-gap: 48px;
+      align-items: start;
       &-item {
-        height: 100%;
         display: flex;
         align-content: flex-start;
         flex-direction: column;
-        justify-content: space-between;
         gap: var(--gap);
         cursor: pointer;
         &:hover {
@@ -195,33 +190,6 @@
           }
         }
       }
-    }
-  }
-  // BLOG
-  .scblog {
-    &__title {
-      padding-bottom: 32px;
-      border-bottom: 1px solid var(--neutral-20);
-    }
-    &__btn {
-      flex-shrink: 0;
-    }
-    &__list {
-      margin-top: 40px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: var(--gutter);
-      &-card {
-        flex: 1;
-        justify-content: initial;
-      }
-    }
-    &__btnviewall.--mobile {
-      margin-top: 32px;
-      margin-left: auto;
-      margin-right: auto;
-      display: none;
     }
   }
   // RESPONSIVE
@@ -289,9 +257,6 @@
           }
         }
       }
-      &__btnviewall {
-        margin-top: 32px;
-      }
     }
     // CLIENTS
     .scclient {
@@ -300,10 +265,9 @@
       }
       &__list {
         margin-top: 32px;
-        flex-direction: column;
-        gap: 32px;
+        grid-template-columns: 1fr;
+        row-gap: 32px;
         &-item {
-          height: 100%;
           margin: auto;
           gap: 24px;
           .content {
@@ -313,22 +277,6 @@
             }
           }
         }
-      }
-    }
-    .scblog {
-      &__title {
-        text-align: center;
-
-        .btn {
-          display: none;
-        }
-      }
-      &__list {
-        flex-direction: column;
-        gap: 32px;
-      }
-      &__btnviewall.--mobile {
-        display: block;
       }
     }
   }

@@ -24,16 +24,6 @@ const SectionSocial = (props: Props) => {
               </Link>
             </li>
             <li className="sitemap__item">
-              <Link href={ROUTES.WORK} className="sitemap__item-link">
-                Works
-              </Link>
-            </li>
-            <li className="sitemap__item">
-              <Link href={ROUTES.BLOG} className="sitemap__item-link">
-                Blogs
-              </Link>
-            </li>
-            <li className="sitemap__item">
               <Link
                 href={SOCIAL_LINKS.GITHUB}
                 target="_blank"

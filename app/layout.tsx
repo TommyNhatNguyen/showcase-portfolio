@@ -3,8 +3,9 @@ import MainLayout from "./layout/MainLayout";
 import "./scss/index.scss";
 
 export const metadata: Metadata = {
-  title: "TOMMY NGUYEN 🧑🏻‍🎨 Visual Developer",
-  description: "My personal digital garden for my projects and thoughts 🌱",
+  title: "TOMMY NGUYEN 🧑🏻‍🎨 Fullstack Developer",
+  description:
+    "Fullstack developer with a front-end focus. Projects, work, and notes.",
 };
 
 export default function RootLayout({
@@ -17,7 +18,7 @@ export default function RootLayout({
       <head>
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>TOMMY NGUYEN 🧑🏻‍🎨 Visual Developer</title>
+        <title>TOMMY NGUYEN 🧑🏻‍🎨 Fullstack Developer</title>
         <link rel="icon" href="/images/favicon.ico" />
         <link
           rel="preload"

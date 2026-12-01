@@ -12,6 +12,7 @@ interface AnimatedThumbnailProps {
   width: number;
   height: number;
   className?: string;
+  sizes?: string;
 }
 
 export default function AnimatedThumbnail({
@@ -20,6 +21,7 @@ export default function AnimatedThumbnail({
   width,
   height,
   className,
+  sizes = "(max-width: 768px) 100vw, 50vw",
 }: AnimatedThumbnailProps) {
   const thumbnailRef = useRef<HTMLDivElement>(null);
 
@@ -59,7 +61,14 @@ export default function AnimatedThumbnail({
 
   return (
     <div className={clsx("animated-thumbnail", className)} ref={thumbnailRef}>
-      <Image src={src} alt={alt} width={width} height={height} />
+      <Image
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        sizes={sizes}
+        quality={90}
+      />
       <span className="--block white-block"></span>
       <span className="--block black-block"></span>
     </div>
